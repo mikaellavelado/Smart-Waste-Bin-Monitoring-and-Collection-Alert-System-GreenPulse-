@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SmartBin Monitor | Before (Concept Baseline)</title>
+<style>
+:root{--pink:#f472b6;--rose:#db2777;--blush:#fdf2f8;--blue:#3b82f6;--deep:#1e3a8a;--sky:#eff6ff;--ink:#1f2a44;--line:#e5e7f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:light}}
+*{box-sizing:border-box}body{margin:0;font:14px "Segoe UI",Arial,sans-serif;background:linear-gradient(160deg,var(--blush),var(--sky));color:var(--ink);min-height:100vh}
+.banner{background:var(--deep);color:#fff;padding:9px 16px;font-size:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.banner button{border:0;border-radius:20px;padding:6px 14px;background:var(--pink);color:#fff;cursor:pointer;font-weight:600}
+header{background:linear-gradient(90deg,var(--blue),#8b5cf6 60%,var(--pink));color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}header h1{margin:0;font-size:21px;letter-spacing:.3px}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav a{background:rgba(255,255,255,.22);color:#fff;padding:7px 13px;border-radius:20px;font-size:13px;cursor:pointer}nav a{cursor:pointer}nav a.on{background:#fff;color:var(--rose);font-weight:600}main.one{grid-template-columns:1fr}
+main{max-width:1250px;margin:18px auto;padding:0 16px;display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.box{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(99,102,241,.12);border:1px solid var(--line)}.box h2{margin:0 0 12px;font-size:16px;color:var(--deep)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.stats span{background:var(--sky);color:var(--deep);padding:6px 11px;border-radius:20px;font-size:12px}.stats span:nth-child(3n){background:var(--blush);color:var(--rose)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:12px;color:#6b7280;padding:8px 6px;border-bottom:2px solid var(--line)}td{padding:9px 6px;border-bottom:1px solid var(--line);font-size:13px}
+.s{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}.g{background:#dcfce7;color:#166534}.r{background:#fce7f3;color:#be185d}.y{background:#fef3c7;color:#92400e}.n{background:#e5e7eb;color:#6b7280}.b{background:#dbeafe;color:#1d4ed8}.p{background:#ede9fe;color:#6d28d9}
+.lnk{color:var(--blue);cursor:pointer;font-size:12px}
+label{display:block;font-size:12px;color:#6b7280;margin:8px 0 3px}input,select{width:100%;font:inherit;padding:9px 11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}
+.go{margin-top:12px;background:linear-gradient(90deg,var(--blue),var(--pink));color:#fff;border:0;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:600}
+.msg{margin-top:10px;padding:9px 11px;border-radius:10px;font-size:12px;background:var(--sky);color:var(--deep)}.errb{background:#fee2e2;color:#991b1b;font-family:monospace}
+.mini{font-size:11px;color:#9ca3af;margin:10px 0 0}
+body.audit [data-h]{outline:2px dashed var(--rose);outline-offset:3px;position:relative}
+body.audit [data-h]::after{content:attr(data-h);position:absolute;top:-11px;right:-4px;background:var(--rose);color:#fff;font:bold 10px Arial;padding:2px 6px;border-radius:10px;z-index:5}
+#legend{display:none;max-width:1250px;margin:0 auto 20px;padding:0 16px}body.audit #legend{display:block}#legend>div{background:#fff;border-radius:16px;padding:16px 20px;font-size:13px;border:1px solid var(--line)}#legend li{margin:4px 0}
+@media(max-width:760px){main{grid-template-columns:1fr}td,th{padding:7px 3px;font-size:12px}}
+</style></head><body>
+<div class="banner"><b>BEFORE – concept baseline.</b> Hypothesized usability problems for the HCI audit; not a deployed system. <button id="tg" onclick="document.body.classList.toggle('audit');this.textContent=document.body.classList.contains('audit')?'Hide audit markers':'Show audit markers'">Show audit markers</button></div>
+<header><h1 data-h="H8">♻ SmartBin Monitor</h1><nav data-h="H4" id="nv"><a role="button" tabindex="0" data-v="home" onclick="go('home')" onkeydown="if(event.key==='Enter')go('home')">Home</a><a role="button" tabindex="0" data-v="nodes" onclick="go('nodes')" onkeydown="if(event.key==='Enter')go('nodes')">Nodes</a><a role="button" tabindex="0" data-v="events" onclick="go('events')" onkeydown="if(event.key==='Enter')go('events')">Events</a><a role="button" tabindex="0" data-v="assign" onclick="go('assign')" onkeydown="if(event.key==='Enter')go('assign')">Assign</a><a role="button" tabindex="0" data-v="reports" onclick="go('reports')" onkeydown="if(event.key==='Enter')go('reports')">Reports</a><a role="button" tabindex="0" data-v="admin" onclick="go('admin')" onkeydown="if(event.key==='Enter')go('admin')">Admin</a><a role="button" tabindex="0" data-v="misc" onclick="go('misc')" onkeydown="if(event.key==='Enter')go('misc')">Misc</a></nav></header>
+<main id="v-home">
+<div>
+<div class="box"><h2>Dashboard</h2><div class="stats" data-h="H8"><span>Nodes: 24</span><span>Thr.Evt: 5</span><span>Uptime 99.1%</span><span>MQTT msgs: 18,442</span><span>Firmware 2.1.7</span><span>Battery avg 71%</span><span>Zones: 3</span></div>
+<table><thead><tr><th>Node ID</th><th>Loc</th><th>Lvl</th><th>State</th><th>Evt</th><th></th></tr></thead><tbody id="rows"></tbody></table><p class="mini" data-h="H7">Showing all 24 nodes. No search, filter, or sort.</p></div>
+<div class="box" style="margin-top:16px"><h2>Latest events</h2><table><tr><th>Evt</th><th>Info</th></tr><tr><td>THR_EVT</td><td>Node-04 &gt; thr_hi</td></tr><tr><td>THR_EVT</td><td>Node-01 &gt; thr_hi</td></tr><tr><td>CONN_LOST</td><td>Node-05</td></tr><tr><td>THR_WARN</td><td>Node-02 &gt; thr_lo</td></tr></table></div>
+</div>
+<div>
+<div class="box" id="assignBox"><h2>Assign Collection</h2><label for="n">Node</label><input id="n" placeholder="e.g. Node-04"><label for="c">Staff</label><select id="c" data-h="H5"><option></option><option>Staff1</option><option>Staff2</option><option>Staff3</option></select>
+<button class="go" data-h="H3" onclick="assign()">SUBMIT</button><div id="am"></div><p class="mini" data-h="H6">Collector must remember node codes; no location or map shown.</p></div>
+<div class="box" style="margin-top:16px"><h2>Status</h2><p><span class="s g">OK</span> <span class="s r">HI</span> <span class="s y">WARN</span> <span class="s n">N/A</span> <span class="s p">ERR</span></p><p class="mini" data-h="H10">No legend, thresholds, or help. Colors differ on other pages.</p></div>
+</div></main>
+<main id="v-other" class="one" hidden><div class="box" id="oc"></div></main>
+<div id="legend"><div><b>Audit markers (hypothesized, to verify):</b><ol style="margin:8px 0 0;padding-left:20px"><li><b>H1</b> Visibility of system status – no last-updated time; offline shown as plain "N/A".</li><li><b>H2</b> Match with real world – "Node-04", "THR_EVT", "thr_hi" instead of plain language.</li><li><b>H3</b> User control – SUBMIT has no confirm, cancel, or undo.</li><li><b>H4</b> Consistency – colors and nav labels vary; same status uses different colors.</li><li><b>H5</b> Error prevention – form submits without a collector or valid node.</li><li><b>H6</b> Recognition vs recall – free-text node code; no location shown.</li><li><b>H7</b> Flexibility and efficiency – no filters or search.</li><li><b>H8</b> Minimalist design – low-value metrics crowd out urgent alerts.</li><li><b>H9</b> Error recovery – "ERR_0x7F" with no guidance.</li><li><b>H10</b> Help and documentation – no legend or explanation.</li></ol></div></div>
+<script>
+const d=[['Node-01','LibGate',92,'r','HI'],['Node-02','Cafe',78,'y','WARN'],['Node-03','MainHall',41,'g','OK'],['Node-04','Gym',100,'p','HI'],['Node-05','SciBldg','--','n','N/A'],['Node-06','Parking',55,'g','OK'],['Node-07','Dorm',74,'b','WARN'],['Node-08','Oval','--','n','N/A']];
+document.getElementById('rows').innerHTML=d.map((r,i)=>`<tr><td ${i==0?'data-h="H2"':''}>${r[0]}</td><td>${r[1]}</td><td ${i==0?'data-h="H1"':''}>${r[2]}${r[2]=='--'?'':'%'}</td><td><span class="s ${r[3]}" ${i==3?'data-h="H4"':''}>${r[4]}</span></td><td>${r[4]=='N/A'?'<span class="lnk" data-h="H9" onclick="err()">CONN_LOST</span>':'THR_EVT'}</td><td><span class="lnk" onclick="document.getElementById('n').value='${r[0]}'">assign</span></td></tr>`).join('');
+function assign(){document.getElementById('am').innerHTML='<div class="msg">OK. Record saved.</div>'}
+function err(){document.getElementById('am').innerHTML='<div class="msg errb">ERR_0x7F: operation failed</div>'}
+
+const V={
+nodes:()=>'<h2>Nodes</h2><table><thead><tr><th>Node ID</th><th>Loc</th><th>FW</th><th>Batt</th><th>RSSI</th></tr></thead><tbody>'+d.map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>2.1.${i%3+5}</td><td>${60+i*4}%</td><td>-${58+i*3} dBm</td></tr>`).join('')+'</tbody></table><p class="mini">Technical view only. No map or fill history.</p>',
+events:()=>'<h2>Events</h2><table><thead><tr><th>Evt</th><th>Info</th></tr></thead><tbody><tr><td>THR_EVT</td><td>Node-04 &gt; thr_hi</td></tr><tr><td>THR_EVT</td><td>Node-01 &gt; thr_hi</td></tr><tr><td>CONN_LOST</td><td>Node-05</td></tr><tr><td>CONN_LOST</td><td>Node-08</td></tr><tr><td>THR_WARN</td><td>Node-02 &gt; thr_lo</td></tr></tbody></table><p class="mini" data-h="H1">No date or time on events, and no way to acknowledge them.</p>',
+reports:()=>'<h2>Reports</h2><div class="msg">Collections: 0</div><p class="mini" data-h="H7">No date range, zone filter, or export.</p>',
+admin:()=>'<h2>Admin</h2><div class="msg errb" data-h="H9">ERR_403</div><p class="mini">No explanation or next step.</p>',
+misc:()=>'<h2>Misc</h2><p><span class="lnk">settings_old</span> &nbsp; <span class="lnk">legacy_view</span> &nbsp; <span class="lnk">test2</span></p><p class="mini" data-h="H10">Unlabeled links. No help or documentation.</p>'};
+function go(v){document.querySelectorAll('#nv a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));const home=v==='home'||v==='assign';document.getElementById('v-home').hidden=!home;document.getElementById('v-other').hidden=home;
+if(home){if(v==='assign'){const b=document.getElementById('assignBox');b.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('n').focus()}else window.scrollTo(0,0)}else document.getElementById('oc').innerHTML=V[v]()}
+go('home');
+</script></body></html>
